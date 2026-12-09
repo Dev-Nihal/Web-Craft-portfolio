@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Craft | Web Development</title>
+
+    <link rel="stylesheet" href="cursor/cursor.css">
+    <script src="cursor/cursor.js" defer></script>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg?v=4">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="bg.css">
+
+    <script src="bg.js" defer></script>
+    <script>
+        document.documentElement.classList.add('js');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.reveal');
+
+            if (!('IntersectionObserver' in window)) {
+                sections.forEach((section) => section.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, revealObserver) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15
+            });
+
+            sections.forEach((section) => observer.observe(section));
+        });
+    </script>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header>
+        <nav class="btnholder">
+            <a href="About/about.html" class="button">About</a>
+            <a href="Contact/contact.html" class="button">Contact</a>
+            <a href="Projects-portfolio/project.html" class="button">Projects</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero reveal">
+            <h1>Web Craft</h1>
+            <h2>Modern Websites. Crafted With Purpose.</h2>
+        </section>
+
+        <section class="short-about reveal">
+            <h2>About Web Craft</h2>
+            <p>
+                Web Craft focuses on creating clean, responsive and user-friendly
+                websites with modern design, smooth layouts and a focus on usability.
+            </p>
+        </section>
+
+        <section class="Featured-Project reveal">
+            <h2>Featured Projects</h2>
+            <a href="https://dev-nihal.github.io/PaperCupcafe-demo/">PaperCup Café</a>
+            <p>
+                For more, check
+                <a href="Projects-portfolio/project.html" class="small-button" id="projectbtn">Projects</a>
+            </p>
+        </section>
+
+        <section class="Skill reveal">
+            <h2>What We Focus On</h2>
+            <ul>
+                <li>Responsive Web Design</li>
+                <li>Modern UI & Layouts</li>
+                <li>HTML, CSS & JavaScript</li>
+                <li>Website Optimization</li>
+                <li>Basic SEO</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="reveal">
+        <h2>Need a Website?</h2>
+        <a href="Contact/contact.html" class="small-button">Contact Me</a>
+    </footer>
+
+</body>
+
+</html>

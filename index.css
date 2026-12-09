@@ -1,0 +1,279 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #071b15;
+    --surface: #0d261d;
+    --surface-light: #123527;
+    --green: #75d6a1;
+    --green-dark: #286b49;
+    --text: #edf5ef;
+    --muted: #a2b5a9;
+    --border: rgba(117, 214, 161, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 0 7%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 25px 0;
+}
+
+.btnholder {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    padding: 10px 19px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: rgba(13, 38, 29, 0.8);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.button:hover {
+    background: var(--green);
+    color: var(--bg);
+    border-color: var(--green);
+    transform: translateY(-2px);
+}
+
+main,
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.reveal {
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+html.js .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+.hero {
+    width: 100%;
+    padding: 135px 0 120px;
+}
+
+.hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(3.8rem, 9vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -5px;
+    line-height: 1.05;
+    color: var(--text);
+    margin: 0 0 18px;
+}
+
+.hero h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.15rem, 3vw, 1.9rem);
+    font-weight: 500;
+    color: var(--green);
+    letter-spacing: -0.8px;
+    margin: 0;
+}
+
+.short-about,
+.Featured-Project,
+.Skill {
+    width: 100%;
+    max-width: 850px;
+    padding: 45px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(13, 38, 29, 0.95),
+        rgba(7, 27, 21, 0.88)
+    );
+    text-align: left;
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.short-about:hover,
+.Featured-Project:hover,
+.Skill:hover {
+    border-color: rgba(117, 214, 161, 0.42);
+    transform: translateY(-3px);
+}
+
+h2 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    color: var(--text);
+}
+
+.short-about h2,
+.Featured-Project h2,
+.Skill h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-top: 0;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+a {
+    color: var(--green);
+}
+
+.Featured-Project > a:not(.small-button) {
+    display: inline-block;
+    color: var(--green);
+    font-family: 'Sora', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 10px 0;
+    transition: color 0.2s ease;
+}
+
+.Featured-Project > a:hover {
+    color: #b1f0c5;
+}
+
+.Skill ul {
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 2.3;
+    font-size: 1rem;
+}
+
+.Skill li::marker {
+    color: var(--green);
+}
+
+.small-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 21px;
+    margin: 12px 0;
+    border-radius: 9px;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: var(--bg);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.small-button:hover {
+    background: transparent;
+    color: var(--green);
+    transform: translateY(-2px);
+}
+
+#projectbtn {
+    margin-left: 10px;
+}
+
+footer {
+    padding: 70px 0 45px;
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+    width: 100%;
+}
+
+footer h2 {
+    font-size: 2rem;
+}
+
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 0 5%;
+    }
+
+    .btnholder {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 90px 0 70px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero h2 {
+        line-height: 1.5;
+    }
+
+    .short-about,
+    .Featured-Project,
+    .Skill {
+        padding: 25px;
+    }
+
+    footer {
+        padding: 50px 0 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal,
+    html.js .reveal:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+    }
+}
