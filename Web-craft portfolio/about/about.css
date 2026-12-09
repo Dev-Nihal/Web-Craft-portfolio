@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #071b15;
+    --surface: #0d261d;
+    --green: #75d6a1;
+    --text: #edf5ef;
+    --muted: #a2b5a9;
+    --border: rgba(117, 214, 161, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0 7%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    color: var(--green);
+}
+
+.btnholder {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 25px 0;
+}
+
+.button {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.button:hover {
+    background: var(--green);
+    color: var(--bg);
+    transform: translateY(-2px);
+}
+
+main {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.hero {
+    padding: 85px 0 65px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.hero p {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.intro,
+.skills {
+    padding: 35px;
+    margin: 25px 0;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #0d261d, #091c15);
+}
+
+h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.intro p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.skills ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    padding: 12px 15px;
+    background: rgba(117, 214, 161, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    transition: all 0.2s ease;
+}
+
+.skills li:hover {
+    color: var(--green);
+    border-color: var(--green);
+    transform: translateX(3px);
+}
+
+main > h2 {
+    text-align: center;
+    margin: 65px 0 25px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0 80px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.25s ease;
+}
+
+.cards:hover {
+    transform: translateY(-5px);
+    border-color: var(--green);
+    background: #102f22;
+}
+
+.cards h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--green);
+}
+
+.cards p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.cards p, .cards h2, .cards a {
+    background: none;
+}
+
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (max-width: 800px) {
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 5%;
+    }
+
+    .btnholder {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 65px 0 40px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .intro, .skills {
+        padding: 23px;
+    }
+
+    .skills ul,
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
